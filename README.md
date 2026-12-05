@@ -1,26 +1,40 @@
 ## Usage
 
 ```bash
-vp add -D @bergbok/prettier-config
+vp add -D @bergbok/oxfmt-config
 ```
 
-```diff
-# package.json
-+ "prettier": "@bergbok/prettier-config"
+### Vite+
+
+```typescript
+// vite.config.ts
+import oxfmtConfig from '@bergbok/oxfmt-config';
+import { defineConfig } from 'vite-plus';
+
+export default defineConfig({
+	fmt: oxfmtConfig
+});
+```
+
+### Oxfmt
+
+```typescript
+// oxfmt.config.ts
+import oxfmtConfig from '@bergbok/oxfmt-config';
+import { defineConfig } from 'oxfmt';
+
+export default defineConfig(oxfmtConfig);
 ```
 
 ## Extending
 
 ```typescript
-// .prettierrc.js / prettier.config.js / .prettierrc.ts / prettier.config.ts / .prettierrc.mjs / prettier.config.mjs / .prettierrc.mts / prettier.config.mts
-import baseConfig from '@bergbok/prettier-config';
-import type { Config } from 'prettier'; // ts
-/** @type {import("prettier").Config} */ // js
+import baseConfig from '@bergbok/oxfmt-config';
+import type { OxfmtConfig } from 'vite-plus/fmt'; // or 'oxfmt'
 
-const config = {
+// https://oxc.rs/docs/guide/usage/formatter/config-file-reference.html
+export default {
 	...baseConfig,
 	semi: false
-};
-
-export default config;
+} satisfies OxfmtConfig;
 ```
