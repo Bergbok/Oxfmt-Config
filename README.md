@@ -14,7 +14,7 @@ vp add -D @bergbok/prettier-config
 ```typescript
 // .prettierrc.js / prettier.config.js / .prettierrc.ts / prettier.config.ts / .prettierrc.mjs / prettier.config.mjs / .prettierrc.mts / prettier.config.mts
 import baseConfig from '@bergbok/prettier-config';
-import type { Config } from 'prettier';  // ts
+import type { Config } from 'prettier'; // ts
 /** @type {import("prettier").Config} */ // js
 
 const config = {
